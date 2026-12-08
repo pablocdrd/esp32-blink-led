@@ -4,6 +4,13 @@
 
 This is my first time doing anything related to embedded systems. I was really curious so instead of directly buying an ESP32 I wanted to know how coding one of these would feel like, and yeah it's real fun. I decided to use the ESP32 simulator on Wokwi, and instead of programming in Arduino (C++) I went with ESP-IDF since I like coding in C. I found a beginner blinking LED example on [Random Nerd Tutorials](https://randomnerdtutorials.com/) to get started.
 
+## Stuff I had to learn on the way
+Since I was starting from zero with microcontrollers, even making one LED blink meant picking up a few fundamentals first:
+- Basic circuit flow and LED polarity: an LED is a diode, so current only flows through it in one direction. The bent leg (anode, `+`) needs `3.3V` and the straight leg (cathode, `-`) goes to `GND` (`0V`) to close the loop.
+- Board labels vs actual GPIOs: not every pin on an ESP32 can be used freely as an output. Some are input-only, and others are wired to internal components like the flash memory.
+- Embedded C has no OS desktop to return to: unlike normal C programs that run and exit, a microcontroller runs from the moment it gets power until you unplug it. In ESP-IDF, execution starts in `void app_main(void)` instead of Arduino's `setup()` and `loop()`, and you need an infinite `while (1)` loop (`1` means `true` in C) so the program doesn't just finish after one blink.
+- FreeRTOS ticks and the Watchdog: the ESP32 runs a lightweight real-time OS (FreeRTOS) that measures time in ticks instead of milliseconds (1 tick = 10 ms by default). Calling `vTaskDelay()` lets the CPU rest between blinks. Without a delay inside `while (1)`, a safety feature called the Watchdog thinks the chip crashed and restarts it.
+
 ## Wiring
 - Bent leg of the LED (anode, +) goes to pin `2` (`GPIO 2`) on the right side of the board.
 - Straight leg (cathode, -) goes to `GND`.
