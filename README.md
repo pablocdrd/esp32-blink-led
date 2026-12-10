@@ -1,6 +1,6 @@
 # ESP32 Blink in C (ESP-IDF & FreeRTOS)
 
-![ESP32 Blink in Wokwi](led1.JPG)
+![ESP32 Blink in Wokwi](led_blinker.JPG)
 
 **Stack:** C, ESP-IDF, FreeRTOS, Wokwi
 
