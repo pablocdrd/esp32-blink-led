@@ -9,7 +9,7 @@ This is my first time doing anything related to embedded systems. I was really c
 The code in main.c comes straight from [this Random Nerd Tutorials guide](https://randomnerdtutorials.com/esp-idf-esp32-blink-led/). I used it as a starting point, deleted it, and rewrote it from memory a couple of times with my own comments so I actually understood what every line was doing. I also used AI as a tutor while building this to help explain FreeRTOS internals, diagnose the D2 pin issue, and other doubts I had.
 
 ## Wiring
-- Bent leg of the LED (anode, +) to pin 2 (GPIO 2) on the right side of the board.
+- Bent leg of the LED (anode, +) to pin 2 (GPIO 2) on the right side of the board, with a 220Ω current-limiting resistor.
 - Straight leg (cathode, -) to GND.
 
 ## Debugging and Timing Tests
